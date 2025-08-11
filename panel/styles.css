@@ -1,0 +1,147 @@
+html, body, #container {
+    height: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+#iuv-container {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    height: 100%;
+}
+#iuv-left-panel {
+    border-right: 1px solid #ccc;
+}
+
+#iuv-left-header {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+}
+
+.iuv-icon {
+    padding: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 10px;
+    &:hover {
+        background-color: #f1f2f2;
+    }
+}
+
+table {
+    border-collapse: collapse;
+}
+
+#iuv-table-header {
+    & th {
+        border: 1px solid #a2eeff;
+    }
+}
+
+
+#iuv-table-content {
+    overflow-y: auto;
+    & tr {
+        user-select: none;
+        cursor: default;
+        height: 20px;
+        &:hover {
+            background-color: #f1f2f2;
+        }
+    }
+    & tr.odd {
+        background-color: #f9f9f9;
+    }
+    & td {
+        max-width: 100px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        border-right: 1px solid #a2eeff;
+    }
+}
+
+#iuv-request-bar {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+#iuv-url, #iuv-search-input {
+    flex: 1;
+    margin-left: 10px;
+    padding: 5px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+.iuv-button {
+    border: none;
+    padding: 5px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #4fd1c5 0%, #38b2ac 100%);
+    color: #fff;
+    font-weight: bold;
+    margin-right: 4px;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 6px rgba(80,192,200,0.07);
+}
+.iuv-button:hover {
+    background: linear-gradient(90deg, #319795 0%, #285e61 100%);
+    box-shadow: 0 4px 12px rgba(80,192,200,0.15);
+}
+.iuv-copy-btn {
+    background: #f6ad55;
+    color: #222;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    box-shadow: none;
+}
+.iuv-copy-btn:hover {
+    background: #ed8936;
+    color: #fff;
+}
+
+/* iuv-response-body内容换行 */
+#iuv-response-body {
+    padding: 10px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    background: #f8fafc;
+    border-radius: 6px;
+    min-height: 120px;
+    border: 1px solid #e2e8f0;
+    font-size: 14px;
+    color: #2d3748;
+    margin-top: 22px;
+}
+
+.iuv-loading-spinner {
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid #38b2ac;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    animation: iuv-spin 1s linear infinite;
+    margin-right: 8px;
+}
+@keyframes iuv-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.iuv-error {
+    color: #e53e3e;
+    background: #fff5f5;
+    border: 1px solid #fed7d7;
+    padding: 6px 12px;
+    border-radius: 5px;
+    margin: 8px 0;
+    font-size: 13px;
+    display: block;
+}

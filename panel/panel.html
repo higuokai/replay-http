@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+  </head>
+
+  <body>
+    <div id="iuv-container">
+      <div id="iuv-left-panel">
+        <div id="iuv-left-header">
+          <span title="同步请求列表" class="iuv-icon">
+            <button class="iuv-button" id="iuv-load-btn">🔄 同步</button>
+          </span>
+          <span title="清空列表" class="iuv-icon">
+            <button class="iuv-button" id="iuv-clear-btn">🧹 清空</button>
+          </span>
+          <span>
+            <input type="text" id="iuv-search-input" title="filter" placeholder="搜索 URL...">
+          </span>
+        </div>
+
+        <div id="iuv-table">
+          <div id="iuv-table-header">
+            <table style="width: 100%;">
+              <thead>
+                  <colgroup>
+                    <col style="width: 80%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                  </colgroup>
+                  <tr>
+                      <th>名称</th>
+                      <th>状态</th>
+                      <th>类型</th>
+                  </tr>
+              </thead>
+            </table>
+          </div>
+
+          <div id="iuv-table-content">
+            <table style="width: 100%;">
+              <thead>
+                  <colgroup>
+                    <col style="width: 80%;">
+                    <col style="width: 10%;">
+                    <col style="width: 10%;">
+                  </colgroup>
+              </thead>
+              <tbody id="iuv-table-body">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="iuv-right-panel">
+        <div id="iuv-request-bar">
+          <input type="text" id="iuv-url">
+          <button class="iuv-button" id="iuv-send-btn">🚀 发送</button>
+        </div>
+        <div id="iuv-loading" style="display:none;"><span class="iuv-loading-spinner"></span> 加载中...</div>
+        <div id="iuv-error" style="display:none;" class="iuv-error"></div>
+
+        <div style="position:relative;">
+          <button class="iuv-button iuv-copy-btn" style="position:absolute;top:8px;right:8px;z-index:2;" onclick="navigator.clipboard.writeText(document.getElementById('iuv-response-body').textContent)">复制响应</button>
+          <pre id="iuv-response-body"></pre>
+        </div>
+      </div>
+    </div>
+    <script src="panel.js"></script>
+  </body>
+</html>
